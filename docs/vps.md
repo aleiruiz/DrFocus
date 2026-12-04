@@ -14,9 +14,9 @@ App ──POST https://<dominio>/plan──▶ Traefik (Coolify, HTTPS) ──�
 2. **Build Pack:** Dockerfile. **Base Directory:** `/`. **Dockerfile Location:** `/server/Dockerfile`.
 3. **Ports Exposes:** `8000`.
 4. **Domains:** `https://drfocus.aleiruiz.com.mx` (el registro DNS A del dominio debe apuntar a la IP del VPS). Coolify saca el certificado.
-5. **Persistent Storage:** agrega un volumen con destino `/data`. Sin esto, cada despliegue borra los códigos.
+5. **Persistent Storage:** agrega un volumen (Volume Mount, no Directory Mount) con destino `/data`. Sin esto, cada despliegue borra los códigos.
 6. **Environment Variables:** las de `server/.env.example`. Empieza con `PLANNING_PROVIDER=mock`.
-7. **Health check** (opcional): ruta `/health`, puerto 8000.
+7. **Health check:** déjalo apagado; la imagen de Deno no trae curl ni wget, que Coolify usa para revisarlo.
 8. **Deploy.**
 
 Prueba: `https://drfocus.aleiruiz.com.mx/health` debe responder `ok`.

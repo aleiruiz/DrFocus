@@ -4,9 +4,9 @@ COPY packages/contracts/src packages/contracts/src
 COPY supabase/functions/plan supabase/functions/plan
 COPY server server
 WORKDIR /app/server
-RUN deno cache --config deno.json main.ts participants.ts
-RUN mkdir -p /data && chown deno:deno /data
+RUN mkdir -p /data && chown deno:deno /data /app/server
 USER deno
+RUN deno cache --config deno.json main.ts participants.ts
 VOLUME /data
 EXPOSE 8000
 CMD ["deno", "task", "start"]

@@ -48,6 +48,7 @@ export function sqliteConsume(db: DatabaseSync, limit: number, now: () => Date =
     on conflict (participant_id, day) do update set count = count + 1 where count < ?
     returning count`);
   return (tokenHash) => {
+    if (!(limit > 0)) return Promise.resolve({ status: 'daily_limit' as const, retryAfterSeconds: mexicoDay(now()).secondsToMidnight });
     const row = find.get(tokenHash) as { id: number } | undefined;
     if (!row) return Promise.resolve({ status: 'invalid_token' as const });
     const { day, secondsToMidnight } = mexicoDay(now());

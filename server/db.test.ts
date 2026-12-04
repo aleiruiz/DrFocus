@@ -26,3 +26,12 @@ describe('conteo de solicitudes en SQLite', () => {
     expect(mexicoDay(new Date('2026-12-05T05:59:59Z'))).toEqual({ day: '2026-12-04', secondsToMidnight: 1 });
   });
 });
+
+describe('límite no válido', () => {
+  it('con DAILY_REQUEST_LIMIT en 0 o no numérico no deja pasar solicitudes', async () => {
+    const db = openDb(':memory:');
+    const hash = await sha256Hex(await createParticipant(db, 'p01'));
+    expect((await sqliteConsume(db, 0)(hash)).status).toBe('daily_limit');
+    expect((await sqliteConsume(db, Number('abc'))(hash)).status).toBe('daily_limit');
+  });
+});
