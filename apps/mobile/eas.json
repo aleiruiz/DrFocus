@@ -10,7 +10,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_FUNCTION_URL": ""
+        "EXPO_PUBLIC_FUNCTION_URL": "https://drfocus.aleiruiz.com.mx/plan"
       }
     }
   }

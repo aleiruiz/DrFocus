@@ -11,3 +11,4 @@ apps/mobile/ios/
 supabase/.env
 supabase/.temp/
 exports/
+server/*.db*

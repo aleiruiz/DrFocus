@@ -113,12 +113,12 @@ export function ObjectiveSheet({ o, zone, onClose, onCelebrate }: { o: Objective
 
       {mode === 'menu' && pending && (
         <View style={{ gap: space.sm }}>
-          <Button label="Completar" kind="sun" onPress={complete} />
-          <Button label="Registrar avance" kind="soft" onPress={() => setMode('progress')} />
-          <Button label="Editar" kind="ghost" onPress={() => setMode('edit')} />
+          <Button label="Completar" kind="sun" disabled={busy} onPress={complete} />
+          <Button label="Registrar avance" kind="soft" disabled={busy} onPress={() => setMode('progress')} />
+          <Button label="Editar" kind="ghost" disabled={busy} onPress={() => setMode('edit')} />
           <Button label={isMockAgent() ? 'Dividir más (agente de demostración)' : 'Dividir más con el agente'} kind="ghost" loading={busy} onPress={() => split(true)} />
           <Button label="Dividir en dos sin agente" kind="text" disabled={busy || o.remainingMinutes < 10} onPress={() => split(false)} />
-          <Button label="Eliminar objetivo" kind="text" onPress={remove} />
+          <Button label="Eliminar objetivo" kind="text" disabled={busy} onPress={remove} />
         </View>
       )}
       {mode === 'menu' && !pending && (

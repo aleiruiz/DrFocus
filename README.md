@@ -15,7 +15,8 @@ packages/planner/         Planificador determinista (Luxon)
 packages/templates/       8 plantillas versionadas
 packages/domain/          Progreso, «Hoy», avisos, dividir, exportación, mensajes de la mascota
 packages/design-tokens/   Colores, tipografía y espacios
-supabase/functions/plan/  Función del agente (pendiente)
+supabase/functions/plan/  Función del agente (handler compartido)
+server/                   Servidor del agente para VPS con Coolify (docs/vps.md)
 ```
 
 ## Comandos
@@ -49,4 +50,13 @@ En Windows:
 
 ## Estado
 
-Hecho: dominio con pruebas, base de datos y migración, reprogramación de avisos, cliente del agente con modo de demostración, exportación (lógica), mascota con 5 poses, pestañas y pantallas S01–S05, S03, S08. Pendiente: ver [docs/PARALELO.md](docs/PARALELO.md).
+Hecho: las 11 pantallas, las 8 plantillas y «Otra actividad», planificador, reorganización, avisos con reprogramación completa, función del agente con tokens y límite diario (con modo de demostración), exportación del piloto, mascota con 5 poses e íconos del ajolote.
+
+Falta para el piloto:
+
+- Desplegar la función en el VPS con Coolify y crear los códigos de participante ([docs/vps.md](docs/vps.md)).
+- Compilar el APK con EAS (`npm run build:android:preview`) con `EXPO_PUBLIC_FUNCTION_URL` configurada.
+- Probar los avisos en un teléfono real: app cerrada, reinicio, permiso negado, silencio nocturno y ahorro de batería.
+- Guía de uso y de acceso al piloto.
+
+Lo que quedó fuera de la primera versión está en TECH_SPEC.md §12 y WORK_PLAN.md §17.
