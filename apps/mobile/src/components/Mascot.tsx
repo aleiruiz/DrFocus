@@ -3,7 +3,7 @@ import type { MascotPose } from '@drfocus/domain';
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path, Rect } from 'react-native-svg';
 
 /**
- * Doctor Focus: ajolote con bata, lentes y libreta (diseño del prototipo, 02-owl.jsx).
+ * Doctor Focus: ajolote con bata, lentes y libreta (diseño del prototipo).
  * Cinco poses del MVP: bienvenida, pensando, señalando, reorganizar y celebrando.
  */
 interface Pose {

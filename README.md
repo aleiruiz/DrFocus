@@ -15,7 +15,8 @@ packages/planner/         Planificador determinista (Luxon)
 packages/templates/       8 plantillas versionadas
 packages/domain/          Progreso, «Hoy», avisos, dividir, exportación, mensajes de la mascota
 packages/design-tokens/   Colores, tipografía y espacios
-supabase/functions/plan/  Función del agente (despliegue en docs/agente.md)
+supabase/functions/plan/  Función del agente (handler compartido)
+server/                   Servidor del agente para VPS con Coolify (docs/vps.md)
 ```
 
 ## Comandos
@@ -53,7 +54,7 @@ Hecho: las 11 pantallas, las 8 plantillas y «Otra actividad», planificador, re
 
 Falta para el piloto:
 
-- Desplegar la función en Supabase y crear los códigos de participante ([docs/agente.md](docs/agente.md)).
+- Desplegar la función en el VPS con Coolify y crear los códigos de participante ([docs/vps.md](docs/vps.md)).
 - Compilar el APK con EAS (`npm run build:android:preview`) con `EXPO_PUBLIC_FUNCTION_URL` configurada.
 - Probar los avisos en un teléfono real: app cerrada, reinicio, permiso negado, silencio nocturno y ahorro de batería.
 - Guía de uso y de acceso al piloto.
