@@ -53,10 +53,30 @@ export async function callAgent(input: AgentCall): Promise<AgentResponse> {
   }
 }
 
+/** URL de registro automático: la misma base que la función, terminada en /register. */
+const registerUrl = () => FUNCTION_URL.replace(/\/(functions\/v1\/)?plan\/?$/, '/register');
+
+/**
+ * La primera vez que se usa el agente, el teléfono pide su propio código al servidor (si el servidor lo permite).
+ * Así nadie tiene que escribir un código; el límite diario sigue siendo por teléfono.
+ */
+async function registerToken(): Promise<string | null> {
+  try {
+    const res = await fetch(registerUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { token?: unknown };
+    if (typeof data.token !== 'string' || !data.token.startsWith('df_')) return null;
+    await setToken(data.token);
+    return data.token;
+  } catch {
+    return null;
+  }
+}
+
 async function remote(body: unknown): Promise<unknown> {
-  const token = await getToken();
+  const token = (await getToken()) ?? (await registerToken());
   const requestId = (body as { requestId: string }).requestId;
-  if (!token) fail('invalid_token', 'Falta tu código de participante. Agrégalo en Ajustes.', requestId, false);
+  if (!token) fail('invalid_token', 'No se pudo conectar con el agente para activarlo. Revisa tu conexión e intenta de nuevo, o escribe un código en Ajustes.', requestId, true);
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   let res: Response;
@@ -74,12 +94,14 @@ async function remote(body: unknown): Promise<unknown> {
   }
   const json: unknown = await res.json().catch(() => null);
   if (!res.ok) {
+    // Un código inválido o revocado se borra para que el siguiente intento pida uno nuevo.
+    if (res.status === 401) await clearToken().catch(() => undefined);
     const e = AgentErrorSchema.safeParse(json);
     const messages: Record<number, string> = {
-      401: 'Tu código de participante no es válido o fue desactivado.',
-      429: 'Llegaste al límite de 30 solicitudes de hoy. Mañana se renueva; mientras, usa una plantilla o agrega pasos a mano.',
+      401: 'El código de este teléfono ya no es válido. Intenta de nuevo para obtener uno nuevo.',
+      429: 'Se llegó al límite de solicitudes al agente por hoy. Mañana se renueva; mientras, usa una plantilla o agrega pasos a mano.',
     };
-    fail(e.success ? e.data.code : 'provider_error', messages[res.status] ?? (e.success ? e.data.message : 'El agente no respondió bien.'), requestId, e.success ? e.data.retryable : true);
+    fail(e.success ? e.data.code : 'provider_error', messages[res.status] ?? (e.success ? e.data.message : 'El agente no respondió bien.'), requestId, res.status === 401 || (e.success ? e.data.retryable : true));
   }
   return json;
 }

@@ -41,8 +41,9 @@ export function mexicoDay(now: Date): { day: string; secondsToMidnight: number }
 }
 
 /** Cuenta una solicitud de forma atómica (SQLite serializa las escrituras). */
-export function sqliteConsume(db: DatabaseSync, limit: number, now: () => Date = () => new Date()): ConsumeRequest {
+export function sqliteConsume(db: DatabaseSync, limit: number, now: () => Date = () => new Date(), globalLimit = 0): ConsumeRequest {
   const find = db.prepare('select id from participants where token_hash = ? and active = 1');
+  const total = db.prepare('select coalesce(sum(count), 0) as n from daily_usage where day = ?');
   const bump = db.prepare(`
     insert into daily_usage (participant_id, day, count) values (?, ?, 1)
     on conflict (participant_id, day) do update set count = count + 1 where count < ?
@@ -52,6 +53,10 @@ export function sqliteConsume(db: DatabaseSync, limit: number, now: () => Date =
     const row = find.get(tokenHash) as { id: number } | undefined;
     if (!row) return Promise.resolve({ status: 'invalid_token' as const });
     const { day, secondsToMidnight } = mexicoDay(now());
+    // Tope global opcional: protege el saldo del proveedor si muchos teléfonos se registran solos.
+    if (globalLimit > 0 && (total.get(day) as { n: number }).n >= globalLimit) {
+      return Promise.resolve({ status: 'daily_limit' as const, retryAfterSeconds: secondsToMidnight });
+    }
     const r = bump.get(row.id, day, limit) as { count: number } | undefined;
     if (!r) return Promise.resolve({ status: 'daily_limit' as const, retryAfterSeconds: secondsToMidnight });
     return Promise.resolve({ status: 'ok' as const, used: r.count });
@@ -73,4 +78,19 @@ export function usage(db: DatabaseSync): { alias: string; active: number; day: s
   return db
     .prepare(`select p.alias, p.active, u.day, u.count from participants p left join daily_usage u on u.participant_id = p.id order by u.day desc, p.alias`)
     .all() as { alias: string; active: number; day: string | null; count: number | null }[];
+}
+
+/**
+ * Registro automático: cada instalación de la app pide su propio código la primera vez que usa el agente.
+ * Se limita el número de registros por día para que nadie fabrique códigos sin fin.
+ */
+export async function registerDevice(db: DatabaseSync, maxPerDay: number, now: () => Date = () => new Date()): Promise<string | null> {
+  const { day } = mexicoDay(now());
+  db.exec(`create table if not exists registrations (day text primary key, count integer not null default 0)`);
+  const r = db
+    .prepare(`insert into registrations (day, count) values (?, 1) on conflict (day) do update set count = count + 1 where count < ? returning count`)
+    .get(day, maxPerDay) as { count: number } | undefined;
+  if (!r || !(maxPerDay > 0)) return null;
+  const alias = `auto-${[...crypto.getRandomValues(new Uint8Array(4))].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+  return createParticipant(db, alias);
 }
