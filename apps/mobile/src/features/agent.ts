@@ -99,9 +99,9 @@ async function remote(body: unknown): Promise<unknown> {
     const e = AgentErrorSchema.safeParse(json);
     const messages: Record<number, string> = {
       401: 'El código de este teléfono ya no es válido. Intenta de nuevo para obtener uno nuevo.',
-      429: 'Llegaste al límite de 30 solicitudes de hoy. Mañana se renueva; mientras, usa una plantilla o agrega pasos a mano.',
+      429: 'Se llegó al límite de solicitudes al agente por hoy. Mañana se renueva; mientras, usa una plantilla o agrega pasos a mano.',
     };
-    fail(e.success ? e.data.code : 'provider_error', messages[res.status] ?? (e.success ? e.data.message : 'El agente no respondió bien.'), requestId, e.success ? e.data.retryable : true);
+    fail(e.success ? e.data.code : 'provider_error', messages[res.status] ?? (e.success ? e.data.message : 'El agente no respondió bien.'), requestId, res.status === 401 || (e.success ? e.data.retryable : true));
   }
   return json;
 }
