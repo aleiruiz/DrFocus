@@ -2,7 +2,7 @@
 import { createHandler } from '../supabase/functions/plan/handler.ts';
 import { openAIProvider } from '../supabase/functions/plan/openai.ts';
 import { mockProvider, type PlanningProvider } from '../supabase/functions/plan/provider.ts';
-import { openDb, sqliteConsume } from './db.ts';
+import { openDb, registerDevice, sqliteConsume } from './db.ts';
 
 const env = (name: string) => Deno.env.get(name)?.trim() ?? '';
 
@@ -19,7 +19,7 @@ const db = openDb(env('DB_PATH') || '/data/drfocus.db');
 
 const handler = createHandler({
   provider: provider(),
-  consume: sqliteConsume(db, Number(env('DAILY_REQUEST_LIMIT') || 30)),
+  consume: sqliteConsume(db, Number(env('DAILY_REQUEST_LIMIT') || 30), undefined, Number(env('GLOBAL_DAILY_LIMIT') || 0)),
   timeoutMs: 45_000,
   log: (r) => {
     if (r.status >= 500) console.error(JSON.stringify(r));
@@ -27,10 +27,24 @@ const handler = createHandler({
   },
 });
 
+const json = (status: number, body: unknown) =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+
+// POST /register devuelve un código nuevo para esta instalación. Solo si OPEN_REGISTRATION=true.
+async function register(req: Request): Promise<Response> {
+  if (env('OPEN_REGISTRATION') !== 'true') return json(404, { code: 'registration_closed' });
+  if (req.method !== 'POST') return json(405, { code: 'method_not_allowed' });
+  const token = await registerDevice(db, Number(env('REGISTRATIONS_PER_DAY') || 200));
+  if (!token) return json(429, { code: 'registration_limit' });
+  if (!quiet) console.log(JSON.stringify({ event: 'register' }));
+  return json(200, { token });
+}
+
 // La app llama a /plan (igual que /functions/v1/plan en Supabase). /health sirve para revisar que esté arriba.
 Deno.serve({ port: Number(env('PORT') || 8000) }, (req) => {
   const { pathname } = new URL(req.url);
   if (pathname === '/health') return new Response('ok');
   if (pathname === '/plan' || pathname === '/functions/v1/plan') return handler(req);
+  if (pathname === '/register') return register(req);
   return new Response('Not found', { status: 404 });
 });

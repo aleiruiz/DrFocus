@@ -193,11 +193,11 @@ export default function Settings() {
 
       <Section title="Agente">
         <Card>
-          <T v="bodyBold">Código de participante</T>
+          <T v="bodyBold">Código de participante (opcional)</T>
           <T v="small" color={colors.ink2}>
             {hasToken
               ? 'Ya hay un código guardado en este teléfono. Si te dieron uno nuevo, escríbelo para reemplazarlo.'
-              : 'Escribe el código que te dio el equipo del proyecto. Sin código puedes usar las plantillas; solo «Otra actividad» y «Dividir más» con ayuda lo necesitan.'}
+              : 'No hace falta: la app obtiene su código sola la primera vez que usas el agente. Si el equipo del proyecto te dio uno, puedes escribirlo aquí.'}
           </T>
           {isMockAgent() ? <Banner kind="info">Esta versión usa un agente de prueba sin conexión; el código se guarda, pero todavía no se envía.</Banner> : null}
           <Field label="Código" value={code} onChangeText={(t) => { setCode(t); setCodeMsg(null); }} autoCapitalize="none" autoCorrect={false} secureTextEntry placeholder="Pega aquí tu código" />

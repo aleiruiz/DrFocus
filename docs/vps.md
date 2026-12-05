@@ -34,7 +34,17 @@ PLANNING_REASONING_EFFORT=low   # solo para modelos que razonan; vacío = no se 
 
 y vuelve a desplegar (las variables se leen al arrancar).
 
-## Códigos de participante
+## Registro automático
+
+Con `OPEN_REGISTRATION=true`, la app pide su propio código la primera vez que usa el agente (`POST /register`), así que no hay que repartir códigos. Cada teléfono tiene su límite de `DAILY_REQUEST_LIMIT` solicitudes al día. Para cuidar el saldo del proveedor:
+
+- `REGISTRATIONS_PER_DAY` (200 por defecto): máximo de teléfonos nuevos por día.
+- `GLOBAL_DAILY_LIMIT` (0 = sin tope): solicitudes al agente entre todos por día. Al llegar, todos reciben «límite de hoy» hasta la medianoche de Ciudad de México.
+- El tope de gasto mensual en la consola de OpenAI sigue siendo la protección final.
+
+Los códigos automáticos tienen alias `auto-xxxxxxxx` y aparecen en `deno task participant uso`. Si la base se borra, la app pide uno nuevo sola al recibir 401.
+
+## Códigos de participante (manual)
 
 En Coolify, abre **Terminal** del contenedor y corre:
 
