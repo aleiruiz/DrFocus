@@ -48,6 +48,6 @@ Deno.serve({ port: Number(env('PORT') || 8000) }, (req) => {
   if (pathname === '/health') return new Response('ok');
   if (pathname === '/plan' || pathname === '/functions/v1/plan') return handler(req);
   if (pathname === '/register') return register(req);
-  if (req.method === 'GET' && (pathname === '/' || pathname === '/manual' || pathname.startsWith('/manual/'))) return serveManual(pathname, Deno.readFile);
+  if ((req.method === 'GET' || req.method === 'HEAD') && (pathname === '/' || pathname === '/manual' || pathname.startsWith('/manual/'))) return serveManual(pathname, Deno.readFile);
   return new Response('Not found', { status: 404 });
 });

@@ -27,7 +27,7 @@ export function manualRoute(pathname: string): ManualRoute {
 export async function serveManual(pathname: string, read: (url: URL) => Promise<Uint8Array<ArrayBuffer>>): Promise<Response> {
   const route = manualRoute(pathname);
   if (!route) return new Response('Not found', { status: 404 });
-  if ('redirect' in route) return new Response(null, { status: 301, headers: { Location: route.redirect } });
+  if ('redirect' in route) return new Response(null, { status: 302, headers: { Location: route.redirect } });
   try {
     const body = await read(new URL(`./manual/${route.file}`, import.meta.url));
     return new Response(body, { headers: { 'Content-Type': route.type, 'Cache-Control': 'public, max-age=3600' } });
