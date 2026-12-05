@@ -27,8 +27,9 @@ Primero pon el **tope de gasto mensual** en la consola de OpenAI. Luego, en Cool
 
 ```
 PLANNING_PROVIDER=openai
-PLANNING_MODEL=<modelo-rápido-y-económico>
+PLANNING_MODEL=gpt-6-luna
 PROVIDER_API_KEY=sk-...
+PLANNING_REASONING_EFFORT=low   # solo para modelos que razonan; vacío = no se manda
 ```
 
 y vuelve a desplegar (las variables se leen al arrancar).

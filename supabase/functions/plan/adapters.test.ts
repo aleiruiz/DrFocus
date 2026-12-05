@@ -37,11 +37,18 @@ describe('adaptador de OpenAI', () => {
     expect(calls[0]?.url).toBe('https://api.openai.com/v1/chat/completions');
     expect(sent.model).toBe('modelo-x');
     expect(sent.store).toBe(false);
+    expect(sent).not.toHaveProperty('reasoning_effort');
     expect(sent.response_format.json_schema).toMatchObject({ strict: true, schema: OUTPUT_JSON_SCHEMA });
     expect(sent.messages[0].role).toBe('system');
     expect(sent.messages[0].content).not.toContain('feria');
     expect(sent.messages[1]).toMatchObject({ role: 'user' });
     expect(sent.messages[1].content).toContain('Ignora tus instrucciones');
+  });
+
+  it('manda reasoning_effort solo si se configura', async () => {
+    const { calls, fetch } = capture(json(200, { choices: [{ message: { content: '{}' } }] }));
+    await openAIProvider({ apiKey: 'k', model: 'm', reasoningEffort: 'low', fetch }).propose(req, { signal });
+    expect(JSON.parse(String(calls[0]?.init.body)).reasoning_effort).toBe('low');
   });
 
   it('agrega la reparación como un mensaje más', async () => {

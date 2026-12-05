@@ -11,7 +11,7 @@ function provider(): PlanningProvider {
   const apiKey = env('PROVIDER_API_KEY');
   const model = env('PLANNING_MODEL');
   if (!apiKey || !model) throw new Error('PLANNING_PROVIDER=openai requiere PROVIDER_API_KEY y PLANNING_MODEL');
-  return openAIProvider({ apiKey, model });
+  return openAIProvider({ apiKey, model, reasoningEffort: env('PLANNING_REASONING_EFFORT') || undefined });
 }
 
 const quiet = env('LOG_LEVEL') === 'error';

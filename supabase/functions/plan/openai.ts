@@ -46,7 +46,11 @@ interface ChatCompletion {
   usage?: { prompt_tokens?: number; completion_tokens?: number };
 }
 
-export function openAIProvider(opts: { apiKey: string; model: string; fetch?: typeof fetch; baseUrl?: string }): PlanningProvider {
+/**
+ * `reasoningEffort` solo se manda si se configura (PLANNING_REASONING_EFFORT), para modelos que razonan.
+ * El tope de salida incluye los tokens de razonamiento; por eso es holgado.
+ */
+export function openAIProvider(opts: { apiKey: string; model: string; reasoningEffort?: string; fetch?: typeof fetch; baseUrl?: string }): PlanningProvider {
   const doFetch = opts.fetch ?? fetch;
   const url = `${opts.baseUrl ?? 'https://api.openai.com/v1'}/chat/completions`;
   return {
@@ -64,7 +68,8 @@ export function openAIProvider(opts: { apiKey: string; model: string; fetch?: ty
           model: opts.model,
           messages,
           response_format: { type: 'json_schema', json_schema: { name: 'plan_response', strict: true, schema: OUTPUT_JSON_SCHEMA } },
-          max_completion_tokens: 4000,
+          max_completion_tokens: 16000,
+          ...(opts.reasoningEffort ? { reasoning_effort: opts.reasoningEffort } : {}),
           store: false,
         }),
         signal,
