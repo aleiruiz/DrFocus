@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Doctor Focus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: amable y claro, como la guía impresa que te da tu escuela junto con la app.
+   IDEA: un cuaderno de instrucciones con el teléfono siempre a un lado, paso por paso.
+   PICTURE: el ajolote con bata y capturas reales de la app en marcos de teléfono.
+   COLOUR and TYPE: verde azulado profundo de la app, menta y amarillo de botón; Baloo 2 + Atkinson Hyperlegible, las fuentes de la app.
+   LAYOUT: texto a la izquierda y teléfonos a la derecha en cada sección; en celular se apilan. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5FAFA,#0b1d20);--card:light-dark(#ffffff,#122a2e);--ink:light-dark(#10292d,#e6f2f1);--ink2:light-dark(#46605f,#a9c2c0);
+--deep:light-dark(#0F5C66,#0b4750);--mint:light-dark(#d6f2ee,#16403f);--teal:#1FA39C;--yel:#F5C542;--line:light-dark(#d5e6e4,#24464a);--warn:light-dark(#fff4d6,#3a3214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,38px);font-weight:800;color:var(--ink)}
+h3{font-size:21px;font-weight:600;margin-top:22px}
+p{margin:10px 0}a{color:var(--teal)}
+.hero{background:#0F5C66;color:#fff;padding:clamp(28px,5vw,64px) max(5vw,16px) 0;overflow:hidden}
+.hero-in{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero p{color:#d9efed;font-size:19px;max-width:34em}
+.hero a.pdf{display:inline-block;background:#fff;color:#0F5C66;font-weight:700;border-radius:12px;padding:10px 16px;text-decoration:none;margin:4px 0}
+.hero .tag{display:inline-block;background:var(--yel);color:#10292d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;margin-bottom:14px}
+.hero-pic{display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.hero-pic .ajo{width:min(260px,44%);margin-bottom:24px;filter:drop-shadow(0 10px 18px #0004)}
+.hero-pic .ph{width:min(250px,52%);margin:0}
+.hero-pic .ph img{border-radius:28px 28px 0 0;border-bottom:0}
+.hero-copy{padding-bottom:clamp(28px,4vw,56px)}
+.nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;max-width:1180px;margin:auto;padding:10px max(3vw,12px);overflow-x:auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:8px 12px;border-radius:999px;background:var(--mint)}
+.nav a:hover,.nav a:focus-visible{background:var(--teal);color:#fff;outline:none}
+@media(max-width:900px){.nav{position:static}}@media(min-width:901px){.nav .scroll{flex-wrap:wrap;justify-content:center}}
+main{max-width:1180px;margin:auto;padding:0 max(4vw,16px) 40px}
+section{padding:clamp(32px,5vw,60px) 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+section.wide{grid-template-columns:minmax(0,1fr)}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--yel);color:#10292d;font:800 20px "Baloo 2",sans-serif;margin-bottom:10px}
+.txt ol,.txt ul{padding-left:1.3em;margin:10px 0}.txt li{margin:6px 0}
+.note{background:var(--mint);border-radius:16px;padding:12px 16px;margin:14px 0;font-size:16px}
+.note.warn{background:var(--warn)}
+.phones{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.ph{margin:0;width:min(230px,100%);flex:0 1 230px}
+.ph img{width:100%;height:auto;display:block;border-radius:28px;border:8px solid #18363a;background:#18363a;box-shadow:0 14px 30px -14px #0007}
+.ph figcaption{font-size:14px;color:var(--ink2);text-align:center;margin-top:8px;line-height:1.35}
+.btn{display:inline-block;font-weight:700;background:var(--deep);color:#fff;border-radius:10px;padding:1px 8px;font-size:15px;white-space:nowrap}
+.btn.y{background:var(--yel);color:#10292d}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:12px 0;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--mint)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+footer{max-width:1180px;margin:auto;padding:24px max(4vw,16px) 48px;color:var(--ink2);font-size:14px}
+@media(max-width:760px){.hero-in,section{grid-template-columns:minmax(0,1fr)}.hero-pic .ajo{width:40%}.ph{flex-basis:160px;width:min(180px,46%)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stack td:empty{display:none}}
+@media print{.nav{display:none}section{break-inside:avoid-page}.hero{background:#0F5C66 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+html{scroll-padding-top:72px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <span class="tag">Manual de usuario · piloto 2026</span>
+      <h1>Doctor Focus: tu actividad grande, en pasos pequeños</h1>
+      <p>Esta guía es para estudiantes y docentes que participan en el piloto. Explica cómo instalar la app, crear una actividad, aceptar el plan que te propone, avanzar paso a paso y qué hacer con los avisos y tus datos.</p>
+      <p>Las capturas son de la app real con datos de ejemplo.</p>
+      <p><a class="pdf" href="Manual-Doctor-Focus.pdf">Descargar en PDF</a> · <a class="pdf" href="https://github.com/aleiruiz/DrFocus/releases/download/v0.1.0/doctor-focus-0.1.0-telefonos.apk">Descargar la app (APK)</a></p>
+    </div>
+    <div class="hero-pic">
+      <img class="ajo" src="img/ajolote.webp" alt="El ajolote de Doctor Focus, con bata y estetoscopio">
+      <figure class="ph"><img src="img/16-hoy-con-pasos.webp" alt="Pantalla Hoy de Doctor Focus con el siguiente paso"></figure>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Secciones"><div class="scroll">
+  <a href="#instalar">Instalar</a><a href="#inicio">Primera vez</a><a href="#hoy">Hoy</a><a href="#crear">Crear actividad</a><a href="#plan">Aceptar el plan</a><a href="#pasos">Avanzar</a><a href="#dividir">Dividir más</a><a href="#agente">Otra actividad</a><a href="#actividades">Actividades</a><a href="#avisos">Avisos</a><a href="#sin-red">Sin internet</a><a href="#ajustes">Ajustes y datos</a><a href="#problemas">Problemas</a>
+</div></nav>
+
+<main>
+
+<section id="instalar">
+  <div class="txt">
+    <div class="num">1</div>
+    <h2>Instalar la app</h2>
+    <p>Doctor Focus funciona en teléfonos <b>Android</b>. No está en la Play Store: se instala con un archivo APK (versión 0.1.0).</p>
+    <ol>
+      <li>Desde tu teléfono abre este enlace y descarga el archivo <b>doctor-focus-0.1.0-telefonos.apk</b>:<br><a href="https://github.com/aleiruiz/DrFocus/releases/download/v0.1.0/doctor-focus-0.1.0-telefonos.apk" style="overflow-wrap:anywhere">github.com/aleiruiz/DrFocus/releases/download/v0.1.0/doctor-focus-0.1.0-telefonos.apk</a></li>
+      <li>Toca el archivo descargado (en la notificación o en la app <i>Archivos</i> → <i>Descargas</i>).</li>
+      <li>Si Android dice que no permite instalar apps de esa fuente, toca <b>Configuración</b>, activa <b>Permitir de esta fuente</b> y regresa.</li>
+      <li>Toca <b>Instalar</b>. Si aparece un aviso de Play Protect, elige <b>Instalar de todas formas</b>: la app no está publicada en la tienda, por eso Android la marca.</li>
+      <li>Abre <b>Doctor Focus</b> desde tu lista de apps. Su ícono es el ajolote.</li>
+    </ol>
+    <div class="note">No necesitas crear cuenta ni contraseña. Tus actividades se guardan solo en tu teléfono.</div>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/01-bienvenida.webp" alt="Pantalla de bienvenida" loading="lazy"><figcaption>Lo primero que ves al abrir la app</figcaption></figure>
+  </div>
+</section>
+
+<section id="inicio">
+  <div class="txt">
+    <div class="num">2</div>
+    <h2>Primera vez: tu perfil y tu tiempo libre</h2>
+    <h3>Elige cómo vas a usar la app</h3>
+    <p>Toca <b>Soy estudiante</b> o <b>Soy docente</b> y luego <span class="btn">Continuar</span>. El perfil decide qué plantillas ves. Puedes cambiarlo después en Ajustes sin perder nada.</p>
+    <h3>Marca cuándo tienes tiempo</h3>
+    <p>Para cada día indica si estás <b>Disponible</b> y el horario <b>Desde</b> y <b>Hasta</b>. Doctor Focus solo acomoda tus pasos dentro de esos horarios. Toca un día para cambiarlo a <i>Sin tiempo</i> si ese día no puedes.</p>
+    <p>Al final verás el total de horas por semana. Toca <span class="btn">Guardar y empezar</span>.</p>
+    <div class="note">La app no conoce tus otros compromisos. Si el lunes tienes entrenamiento de 4 a 5, pon tu horario de lunes a partir de las 5.</div>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/02-rol-elegido.webp" alt="Perfil de estudiante elegido" loading="lazy"><figcaption>Perfil elegido</figcaption></figure>
+    <figure class="ph"><img src="img/03-disponibilidad.webp" alt="Pantalla de tiempo disponible por día" loading="lazy"><figcaption>Tu tiempo disponible</figcaption></figure>
+  </div>
+</section>
+
+<section id="hoy">
+  <div class="txt">
+    <div class="num">3</div>
+    <h2>La pantalla Hoy</h2>
+    <p>La app tiene tres pestañas abajo: <b>Hoy</b>, <b>Actividades</b> y <b>Ajustes</b>. Hoy es la que más vas a usar.</p>
+    <ul>
+      <li><b>Siguiente paso</b>: el único paso en el que tienes que pensar ahora, con su horario. Toca <span class="btn y">Abrir paso</span> para trabajarlo.</li>
+      <li><b>También hoy</b>: los demás pasos programados para hoy. «Espera otro paso» quiere decir que va después de uno que aún no terminas.</li>
+      <li><b>Tus actividades</b>: cuánto llevas de cada una.</li>
+      <li><b>Borradores</b>: actividades cuyo plan todavía no aceptas.</li>
+    </ul>
+    <p>Si no tienes nada, verás el botón <span class="btn">Nueva actividad</span>.</p>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/04-hoy-vacio.webp" alt="Hoy sin actividades" loading="lazy"><figcaption>Sin actividades todavía</figcaption></figure>
+    <figure class="ph"><img src="img/24-hoy-tras-completar.webp" alt="Hoy con pasos programados" loading="lazy"><figcaption>Con pasos para hoy</figcaption></figure>
+  </div>
+</section>
+
+<section id="crear">
+  <div class="txt">
+    <div class="num">4</div>
+    <h2>Crear una actividad con plantilla</h2>
+    <p>Toca <span class="btn">Nueva actividad</span> y elige el tipo. Cada plantilla ya sabe qué pasos suele llevar ese trabajo.</p>
+    <table class="stack">
+      <thead><tr><th>Perfil</th><th>Plantillas</th></tr></thead>
+      <tbody>
+        <tr><td>Estudiante</td><td>Tarea o ejercicios · Ensayo o reporte · Estudiar para examen · Proyecto o investigación</td></tr>
+        <tr><td>Docente</td><td>Preparar clase · Crear examen o evaluación · Calificar trabajos o exámenes · Preparar material didáctico</td></tr>
+        <tr><td>Ambos</td><td>Otra actividad (con el agente, ver sección 8)</td></tr>
+      </tbody>
+    </table>
+    <h3>Llena los datos</h3>
+    <ol>
+      <li><b>Título</b> y <b>¿Qué tiene que quedar listo?</b> (por ejemplo, «Ensayo de 3 cuartillas impreso»).</li>
+      <li><b>Instrucciones o requisitos</b>, si los tienes.</li>
+      <li><b>Fecha límite</b>: toca <i>Día</i> y <i>Hora</i> y elige en el calendario y el reloj del teléfono. Sin hora no se puede armar el plan.</li>
+      <li><b>Detalles</b> propios de la plantilla (en un ensayo: tema, extensión, fuentes y formato de citas).</li>
+      <li>En <b>¿Ya avanzaste algo?</b> marca lo que ya hiciste para que no lo vuelva a poner.</li>
+    </ol>
+    <p>Toca <span class="btn">Ver plan propuesto</span>.</p>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/05-plantillas.webp" alt="Plantillas para estudiante" loading="lazy"><figcaption>Plantillas de estudiante</figcaption></figure>
+    <figure class="ph"><img src="img/34-plantillas-docente.webp" alt="Plantillas para docente" loading="lazy"><figcaption>Plantillas de docente</figcaption></figure>
+    <figure class="ph"><img src="img/07-ensayo-lleno.webp" alt="Formulario de ensayo lleno" loading="lazy"><figcaption>Datos y fecha límite</figcaption></figure>
+    <figure class="ph"><img src="img/08-ensayo-detalles.webp" alt="Detalles del ensayo" loading="lazy"><figcaption>Detalles de la plantilla</figcaption></figure>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="txt">
+    <div class="num">5</div>
+    <h2>Revisar y aceptar el plan</h2>
+    <p>La <b>Vista previa del plan</b> muestra todos los pasos, en orden, con lo que debe quedar listo, cuánto tiempo se calcula y en qué horario de tu semana cae cada uno. Un paso largo puede repartirse en dos sesiones.</p>
+    <ul>
+      <li><b>Editar</b>: cambia el nombre, el «Listo cuando…» o la duración con <b>−</b> y <b>+</b>.</li>
+      <li><b>↑ ↓</b>: cambia el orden.</li>
+      <li><b>Quitar</b>: elimina un paso que no necesitas.</li>
+      <li><b>Agregar paso</b> (al final de la lista): añade uno tuyo.</li>
+    </ul>
+    <p>Cuando te guste, toca <span class="btn y">Aceptar plan</span>. Si aún no decides, <b>Guardar borrador y salir</b> lo deja en Borradores.</p>
+    <div class="note">Las duraciones son estimaciones. Si sabes que algo te toma más, cámbialo: el plan se reacomoda solo. Doctor Focus nunca mueve tu fecha límite sin preguntarte.</div>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/09-plan-propuesto.webp" alt="Vista previa del plan" loading="lazy"><figcaption>Resumen y primeros pasos</figcaption></figure>
+    <figure class="ph"><img src="img/10-plan-propuesto-pasos.webp" alt="Pasos con horarios" loading="lazy"><figcaption>Pasos con sus horarios</figcaption></figure>
+    <figure class="ph"><img src="img/12-editar-paso.webp" alt="Editar un paso" loading="lazy"><figcaption>Editar un paso</figcaption></figure>
+    <figure class="ph"><img src="img/11-plan-propuesto-final.webp" alt="Final del plan con Agregar paso" loading="lazy"><figcaption>Agregar paso al final</figcaption></figure>
+  </div>
+</section>
+
+<section id="pasos">
+  <div class="txt">
+    <div class="num">6</div>
+    <h2>Avanzar un paso</h2>
+    <p>En Hoy toca <span class="btn y">Abrir paso</span>, o toca cualquier paso de una lista. Se abre una hoja con estas opciones:</p>
+    <ul>
+      <li><b>Completar</b>: lo marca como hecho. El ajolote te felicita y aparece el siguiente paso.</li>
+      <li><b>Registrar avance</b>: si avanzaste pero no terminaste, indica cuántos minutos crees que te faltan y toca <b>Guardar avance</b>.</li>
+      <li><b>Editar</b>: cambia nombre, resultado o duración.</li>
+      <li><b>Dividir más con el agente</b> o <b>Dividir en dos sin agente</b>: ver la siguiente sección.</li>
+      <li><b>Eliminar objetivo</b>: lo quita del plan.</li>
+    </ul>
+    <p>Puedes avanzar un paso aunque espere a otro: la app solo te lo recuerda.</p>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/18-hoja-del-paso.webp" alt="Hoja de opciones del paso" loading="lazy"><figcaption>Opciones del paso</figcaption></figure>
+    <figure class="ph"><img src="img/19-registrar-avance.webp" alt="Registrar avance" loading="lazy"><figcaption>Registrar avance</figcaption></figure>
+    <figure class="ph"><img src="img/23-paso-completado.webp" alt="Celebración al completar un paso" loading="lazy"><figcaption>¡Un paso menos!</figcaption></figure>
+  </div>
+</section>
+
+<section id="dividir">
+  <div class="txt">
+    <div class="num">7</div>
+    <h2>Dividir un paso que se siente grande</h2>
+    <p>Si un paso te da flojera o no sabes por dónde empezar, divídelo:</p>
+    <ul>
+      <li><b>Dividir más con el agente</b> (necesita internet): el agente propone varios pasos más pequeños en lugar de ese.</li>
+      <li><b>Dividir en dos sin agente</b>: lo parte en dos mitades al instante, sin conexión. Disponible si el paso dura 10 minutos o más.</li>
+    </ul>
+    <p>Se abre <b>Reorganizar</b>, que compara el plan actual con el propuesto. Cada paso dice si queda <i>Igual</i>, <i>Cambia</i> de horario o es <i>Nuevo</i>. La fecha límite no cambia.</p>
+    <p>Toca <span class="btn">Aceptar nuevo plan</span> o <b>Mantener plan actual</b>. Si aceptas, los avisos se ajustan al nuevo horario.</p>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/20-hoja-paso-largo.webp" alt="Paso de 34 minutos" loading="lazy"><figcaption>Un paso de 34 min</figcaption></figure>
+    <figure class="ph"><img src="img/21-dividir-con-agente.webp" alt="Reorganizar tras dividir" loading="lazy"><figcaption>Comparación del plan</figcaption></figure>
+    <figure class="ph"><img src="img/22-reorganizar-nuevos.webp" alt="Pasos nuevos propuestos" loading="lazy"><figcaption>Pasos nuevos</figcaption></figure>
+  </div>
+</section>
+
+<section id="agente">
+  <div class="txt">
+    <div class="num">8</div>
+    <h2>«Otra actividad»: armar el plan con el agente</h2>
+    <p>Úsala cuando tu actividad no encaja en ninguna plantilla (un video, una maqueta, organizar un evento). Necesita internet.</p>
+    <ol>
+      <li>En Nueva actividad toca <b>Otra actividad</b>.</li>
+      <li>Escribe el título, qué debe quedar listo, una descripción con lo que sabes y la fecha límite.</li>
+      <li>Lee el recuadro <b>Qué se envía al agente</b> y toca <span class="btn">Enviar al agente</span>.</li>
+      <li>El agente puede hacerte preguntas (hasta 3 rondas). Toca una opción o escribe tu respuesta, y luego <b>Enviar respuestas</b>. Si no sabes, elige «No sé».</li>
+      <li>Revisa la propuesta como en la sección 5. Arriba verás <b>Lo que el agente supuso</b>: si algo está mal, edita los pasos.</li>
+    </ol>
+    <div class="note warn"><b>Cuida tus datos:</b> al agente solo se envían el título, la descripción, qué debe quedar listo, la fecha límite, tu zona horaria, tu perfil, tu duración de bloque y tus respuestas. No escribas nombres de alumnos, matrículas ni datos personales.</div>
+    <p>Cada teléfono puede hacer hasta 30 solicitudes al agente por día. Si prefieres no usarlo, toca <b>Escribir los pasos a mano</b> o <b>Usar una plantilla</b>.</p>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/25-otra-actividad.webp" alt="Formulario de otra actividad" loading="lazy"><figcaption>Describe la actividad</figcaption></figure>
+    <figure class="ph"><img src="img/26-agente-pregunta.webp" alt="Preguntas del agente" loading="lazy"><figcaption>El agente pregunta</figcaption></figure>
+    <figure class="ph"><img src="img/27-agente-respuestas.webp" alt="Respuestas elegidas" loading="lazy"><figcaption>Tus respuestas</figcaption></figure>
+    <figure class="ph"><img src="img/28-agente-propuesta.webp" alt="Propuesta del agente" loading="lazy"><figcaption>Propuesta del agente</figcaption></figure>
+  </div>
+</section>
+
+<section id="actividades">
+  <div class="txt">
+    <div class="num">9</div>
+    <h2>La pestaña Actividades</h2>
+    <p>Aquí están todas tus actividades, con filtros <b>En curso</b>, <b>Borradores</b>, <b>Terminadas</b> y <b>Todas</b>. Cada tarjeta muestra la fecha límite y la barra de progreso.</p>
+    <p>Toca una actividad para ver su detalle: fecha límite, cuántos objetivos llevas, cuánto trabajo falta, el siguiente paso y la <b>secuencia de objetivos</b> en orden. Toca cualquier objetivo para verlo o editarlo.</p>
+    <p>Abajo están <b>Reorganizar</b>, para volver a acomodar lo que falta en tu tiempo libre (por ejemplo, si te atrasaste), y <b>Borrar actividad</b>.</p>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/29-actividades.webp" alt="Lista de actividades" loading="lazy"><figcaption>Lista de actividades</figcaption></figure>
+    <figure class="ph"><img src="img/14-detalle-actividad.webp" alt="Detalle de una actividad" loading="lazy"><figcaption>Detalle de la actividad</figcaption></figure>
+  </div>
+</section>
+
+<section id="avisos">
+  <div class="txt">
+    <div class="num">10</div>
+    <h2>Avisos y recordatorios</h2>
+    <p>La primera vez que aceptas un plan, la app te pregunta si quieres recordatorios y luego Android pide permiso para mostrar notificaciones. Acéptalo para recibir estos avisos:</p>
+    <table class="stack">
+      <thead><tr><th>Aviso</th><th>Cuándo llega</th></tr></thead>
+      <tbody>
+        <tr><td>Tu plan de hoy</td><td>Al inicio de tu horario disponible, si ese día tienes pasos.</td></tr>
+        <tr><td>Mañana vence</td><td>24 horas antes de la fecha límite de un paso.</td></tr>
+        <tr><td>En 1 hora</td><td>Una hora antes de la fecha límite de un paso.</td></tr>
+        <tr><td>¿Cómo vas con…?</td><td>2 horas después, si el paso sigue sin marcarse.</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Máximo 4 avisos al día. Si hay más, se juntan en uno.</li>
+      <li>En el <b>horario de silencio</b> (de 9:00 p. m. a 8:00 a. m. si no lo cambias) no llegan avisos: se mueven antes o después.</li>
+      <li>Los avisos se programan para los <b>próximos 7 días</b>. En Ajustes verás «Recordatorios programados hasta…». <b>Abre la app antes de esa fecha</b> para que programe los siguientes.</li>
+      <li>Al tocar un aviso se abre el paso.</li>
+    </ul>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/31-ajustes-recordatorios.webp" alt="Ajustes de recordatorios" loading="lazy"><figcaption>Recordatorios en Ajustes</figcaption></figure>
+  </div>
+</section>
+
+<section id="sin-red">
+  <div class="txt">
+    <div class="num">11</div>
+    <h2>Usar la app sin internet</h2>
+    <p>Casi todo funciona sin conexión: ver Hoy, crear actividades con plantilla, aceptar y editar planes, completar pasos, dividir en dos sin agente, recibir avisos y exportar datos.</p>
+    <p>Solo necesitan internet <b>Otra actividad</b> y <b>Dividir más con el agente</b>. Si no hay conexión verás «No pude armar los pasos esta vez». Tu borrador se guarda: toca <b>Reintentar</b> cuando tengas señal, o escribe los pasos a mano.</p>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/35-sin-conexion.webp" alt="Mensaje sin conexión" loading="lazy"><figcaption>Sin conexión</figcaption></figure>
+  </div>
+</section>
+
+<section id="ajustes">
+  <div class="txt">
+    <div class="num">12</div>
+    <h2>Ajustes y tus datos del piloto</h2>
+    <ul>
+      <li><b>Perfil</b>: cambia entre Estudiante y Docente.</li>
+      <li><b>Disponibilidad semanal</b> y <b>Bloque preferido</b> (cuánto dura cada sesión de trabajo). Se usan en planes nuevos y al reorganizar; los planes aceptados no se mueven solos.</li>
+      <li><b>Recordatorios</b>: activarlos o no, y el horario de silencio.</li>
+      <li><b>Código de participante</b>: opcional. La app obtiene uno sola la primera vez que usa el agente; solo escribe uno si el equipo te lo pide.</li>
+    </ul>
+    <h3>Exportar datos del piloto</h3>
+    <p>Al final de la prueba el equipo te pedirá tus datos. En Ajustes → <b>Exportar datos del piloto</b> toca <span class="btn">Compartir JSON</span> o <span class="btn">Compartir CSV</span> y envíalo por la app que te indiquen (correo, WhatsApp, Drive).</p>
+    <p>El archivo lleva tus actividades, objetivos y eventos de uso (tipos, estados, minutos y fechas), con un identificador anónimo. Tus títulos y descripciones <b>solo</b> se incluyen si marcas «Incluir títulos y descripciones».</p>
+    <div class="note warn"><b>Borrar todo</b> elimina actividades, disponibilidad, preferencias, avisos y el código, y no se puede deshacer. Si desinstalas la app tus datos también se pierden: exporta antes.</div>
+  </div>
+  <div class="phones">
+    <figure class="ph"><img src="img/30-ajustes.webp" alt="Ajustes: perfil y tiempo" loading="lazy"><figcaption>Perfil y tiempo</figcaption></figure>
+    <figure class="ph"><img src="img/31-ajustes-2.webp" alt="Ajustes: permisos y código" loading="lazy"><figcaption>Permisos y agente</figcaption></figure>
+    <figure class="ph"><img src="img/32-ajustes-3.webp" alt="Ajustes: exportar datos" loading="lazy"><figcaption>Exportar y borrar</figcaption></figure>
+  </div>
+</section>
+
+<section id="problemas" class="wide">
+  <div class="txt">
+    <div class="num">13</div>
+    <h2>Si algo no funciona</h2>
+    <details><summary>No me llegan los avisos</summary><p>Revisa en Ajustes que «Recordatorios activados» esté encendido y que el permiso diga «Permitidas». Si dice que no, actívalo en los ajustes de Android → Apps → Doctor Focus → Notificaciones. Abre la app al menos una vez por semana. Algunos teléfonos (Xiaomi, Huawei, Oppo) cierran apps en segundo plano: quita el ahorro de batería para Doctor Focus.</p></details>
+    <details><summary>El agente dice que llegué al límite</summary><p>Cada teléfono tiene 30 solicitudes al día. Al día siguiente se renuevan. Mientras, usa una plantilla o escribe los pasos a mano.</p></details>
+    <details><summary>El agente dice que mi código ya no es válido</summary><p>Toca Reintentar: la app pide un código nuevo sola. Si sigue fallando, avisa al equipo del proyecto.</p></details>
+    <details><summary>Me equivoqué de fecha límite</summary><p>Si el plan no está aceptado, regresa al formulario y cámbiala. Si ya lo aceptaste, en esta versión no se puede cambiar: crea la actividad de nuevo y borra la anterior con «Borrar actividad» al final de su detalle.</p></details>
+    <details><summary>El plan no cabe antes de la fecha límite</summary><p>La app te avisa si no alcanza tu tiempo disponible. Puedes acortar pasos, quitar alguno, o agregar horarios en Ajustes → Disponibilidad semanal.</p></details>
+    <details><summary>Cambié de teléfono</summary><p>Tus datos no viajan solos: no hay cuenta en internet. Exporta desde el teléfono anterior y entrega el archivo al equipo.</p></details>
+  </div>
+</section>
+
+</main>
+<footer>
+  Doctor Focus 0.1.0 · Proyecto escolar, piloto de diciembre de 2026. Capturas tomadas de la app con datos de ejemplo y fecha simulada del lunes 7 de diciembre de 2026; la pantalla de tu teléfono puede verse un poco distinta según su tamaño.
+</footer>
+</body>
+</html>

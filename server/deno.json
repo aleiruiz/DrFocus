@@ -3,7 +3,7 @@
     "zod": "npm:zod@^4.3.6"
   },
   "tasks": {
-    "start": "deno run --allow-net --allow-env --allow-read=/data --allow-write=/data main.ts",
+    "start": "deno run --allow-net --allow-env --allow-read=/data,./manual --allow-write=/data main.ts",
     "participant": "deno run --allow-env --allow-read=/data --allow-write=/data participants.ts"
   }
 }
