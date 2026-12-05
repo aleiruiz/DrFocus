@@ -3,6 +3,7 @@ import { createHandler } from '../supabase/functions/plan/handler.ts';
 import { openAIProvider } from '../supabase/functions/plan/openai.ts';
 import { mockProvider, type PlanningProvider } from '../supabase/functions/plan/provider.ts';
 import { openDb, registerDevice, sqliteConsume } from './db.ts';
+import { serveManual } from './static.ts';
 
 const env = (name: string) => Deno.env.get(name)?.trim() ?? '';
 
@@ -41,10 +42,12 @@ async function register(req: Request): Promise<Response> {
 }
 
 // La app llama a /plan (igual que /functions/v1/plan en Supabase). /health sirve para revisar que esté arriba.
+// /manual/ es el manual de usuario para quienes participan en el piloto.
 Deno.serve({ port: Number(env('PORT') || 8000) }, (req) => {
   const { pathname } = new URL(req.url);
   if (pathname === '/health') return new Response('ok');
   if (pathname === '/plan' || pathname === '/functions/v1/plan') return handler(req);
   if (pathname === '/register') return register(req);
+  if ((req.method === 'GET' || req.method === 'HEAD') && (pathname === '/' || pathname === '/manual' || pathname.startsWith('/manual/'))) return serveManual(pathname, Deno.readFile);
   return new Response('Not found', { status: 404 });
 });

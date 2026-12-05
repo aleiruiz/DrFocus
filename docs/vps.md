@@ -21,6 +21,8 @@ App ──POST https://<dominio>/plan──▶ Traefik (Coolify, HTTPS) ──�
 
 Prueba: `https://drfocus.aleiruiz.com.mx/health` debe responder `ok`.
 
+El mismo servidor publica el manual de usuario en `https://drfocus.aleiruiz.com.mx/manual/` (la raíz del dominio redirige ahí). Los archivos están en `server/manual/`: `index.html`, las capturas en `img/` y `Manual-Doctor-Focus.pdf`. Para actualizarlo, cambia esos archivos y vuelve a desplegar en Coolify.
+
 ## Pasar al modelo real
 
 Primero pon el **tope de gasto mensual** en la consola de OpenAI. Luego, en Coolify, cambia:
